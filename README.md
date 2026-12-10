@@ -1,4 +1,4 @@
-# Mina script från AS20 på Fran
+# Mina script från AS20 på Frans Schartaus Handelsinstitut
 ![Skärmdump](dump.png)
 
 Projektet är att göra ett recon-script för att samla information.
