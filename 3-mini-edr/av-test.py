@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import platform
+import hashlib
 
 system = platform.system()
 if system == "Windows":
@@ -8,16 +9,31 @@ if system == "Windows":
 
 elif system == "Linux":
     #Continue with Linux-specific code
-    print("Linux detected. Continuing with Linux-specific code")
-    (exit)
+    print("Linux detected. This script is meant for windows")
+    exit()
 
 elif system == "Darwin":
     #Continue with macOS-specific code
-    print("macOS detected. Continuing with macOS-specific code")
-    (exit)
+    print("macOS detected. This script is meant for windows ")
+    exit()
 
 else: 
     #unsupported operating system detected
-    print("Unsupported operating system detected. Exiting.")
+    print("Unsupported operating system detected. This script is meant for windows.")
     exit()
 
+# Använd raw string (r"...") så att \P bevaras exakt byte för byte
+eicar_str = r"X5O!P%@AP[4\PZX54(P^)7CC)7}$EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*"
+
+# Beräkna SHA-256 IOC och skriv ut en klickbar länk till VirusTotal
+sha256_hash = hashlib.sha256(eicar_str.encode("utf-8")).hexdigest()
+print(f"[*] EICAR SHA-256 : {sha256_hash}")
+print(f"[*] VirusTotal    : https://www.virustotal.com/gui/file/{sha256_hash}")
+
+with open("AV-TEST-NOT-DANFEROUS.txt", "w") as f:
+    f.write(eicar_str)
+    f.close()
+
+with open ("AV-TEST-DANFEROUS.txt", "r") as f:
+    print(f.read())
+    f.close()
