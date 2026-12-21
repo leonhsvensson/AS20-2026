@@ -30,10 +30,10 @@ sha256_hash = hashlib.sha256(eicar_str.encode("utf-8")).hexdigest()
 print(f"[*] EICAR SHA-256 : {sha256_hash}")
 print(f"[*] VirusTotal    : https://www.virustotal.com/gui/file/{sha256_hash}")
 
-with open("AV-TEST-NOT-DANFEROUS.txt", "w") as f:
+with open("AV-TEST-NOT-DANGEROUS.txt", "w") as f:
     f.write(eicar_str)
     f.close()
 
-with open ("AV-TEST-DANFEROUS.txt", "r") as f:
+with open ("AV-TEST-NOT-DANGEROUS.txt", "r") as f:
     print(f.read())
     f.close()
