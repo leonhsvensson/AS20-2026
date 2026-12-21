@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import platform
 import hashlib
+import time 
 
 system = platform.system()
 if system == "Windows":
@@ -33,6 +34,8 @@ print(f"[*] VirusTotal    : https://www.virustotal.com/gui/file/{sha256_hash}")
 with open("AV-TEST-NOT-DANGEROUS.txt", "w") as f:
     f.write(eicar_str)
     f.close()
+
+time.sleep(3)
 
 with open ("AV-TEST-NOT-DANGEROUS.txt", "r") as f:
     print(f.read())
