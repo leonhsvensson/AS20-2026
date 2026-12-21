@@ -31,12 +31,23 @@ sha256_hash = hashlib.sha256(eicar_str.encode("utf-8")).hexdigest()
 print(f"[*] EICAR SHA-256 : {sha256_hash}")
 print(f"[*] VirusTotal    : https://www.virustotal.com/gui/file/{sha256_hash}")
 
+#Create a file with the EICAR test string
 with open("AV-TEST-NOT-DANGEROUS.txt", "w") as f:
     f.write(eicar_str)
     f.close()
 
+#Waits 3 seconds to give the antivirus time to scan the file
 time.sleep(3)
+try:
+    with open ("AV-TEST-NOT-DANGEROUS.txt", "r") as f:
+        file_content = f.read()
+        print(file_content)
+        f.close()
 
-with open ("AV-TEST-NOT-DANGEROUS.txt", "r") as f:
-    print(f.read())
-    f.close()
+
+        if file_content == eicar_str:
+            print("[*] File content matches the EICAR test string.")
+except:
+    print("[!] Error reading the file.")
+    print("[!] This could be due to the file being quarantined or deleted by an antivirus program.")
+    print("[!] Your AV/EDR solution is working as expected against known threats.")
