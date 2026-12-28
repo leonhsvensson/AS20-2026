@@ -1,4 +1,8 @@
-# Passwords Policy
+# 2-mini-hash
+
+`safe-hash.py` genererar slumpmässiga 10-siffriga lösenord och skriver ut deras MD5-hashes. `crack-hash.sh` använder hashcat med en mask-attack för att knäcka hashes tillbaka till lösenord. Syftet är att i utbildningssyfte visa hur snabbt svaga MD5-hashar av korta numeriska lösenord kan återfås – inte för riktig lösenordslagring.
+
+## Password Policy
 
 Password length is 10 digits [0-9]
 
